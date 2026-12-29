@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>С Новым 2027 годом! — Doganlar Ýyldyzy</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts with Cyrillic & Turkmen Latin-Extended support -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --gold-light: #fce69d;
+      --gold-main: #d4a13d;
+      --gold-dark: #9c6e18;
+      --crimson-light: #e61c1c;
+      --crimson-main: #b80000;
+      --crimson-dark: #6e0000;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      color: #fdf6e9;
+      background-color: #140806;
+      background-image: url('0df34d0a.jpeg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Mobile / Portrait adaptive background */
+    @media (orientation: portrait), (max-width: 768px) {
+      body {
+        background-image: url('a1f6d143.jpeg');
+        background-attachment: scroll;
+      }
+    }
+
+    /* Subtle dark vignette overlay so the glass card stands out crisply */
+    .vignette-overlay {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 50% 48%, rgba(20, 8, 6, 0.22) 0%, rgba(14, 5, 4, 0.56) 58%, rgba(8, 3, 2, 0.78) 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Ambient warm background glows */
+    .ambient-glow {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(110px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.38;
+    }
+    .glow-gold {
+      width: 45vw;
+      height: 45vw;
+      max-width: 520px;
+      max-height: 520px;
+      background: radial-gradient(circle, #d4a13d 0%, transparent 70%);
+      top: -10%;
+      left: -8%;
+    }
+    .glow-red {
+      width: 45vw;
+      height: 45vw;
+      max-width: 500px;
+      max-height: 500px;
+      background: radial-gradient(circle, #b80000 0%, transparent 70%);
+      bottom: -10%;
+      right: -8%;
+    }
+
+    /* Full-screen Snow Canvas */
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Twinkling Top Fairy Light Garland */
+    .garland-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 70px;
+      z-index: 20;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .garland-wire {
+      position: absolute;
+      top: -18px;
+      left: -2%;
+      width: 104%;
+      height: 44px;
+      border-bottom: 2px solid rgba(212, 161, 61, 0.38);
+      border-radius: 50%;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-end;
+      padding: 0 12px;
+    }
+
+    .bulb {
+      position: relative;
+      width: 11px;
+      height: 17px;
+      border-radius: 50% 50% 50% 50% / 38% 38% 62% 62%;
+      transform-origin: top center;
+      margin-bottom: -15px;
+      animation: sway 3.6s ease-in-out infinite alternate, twinkle 2.2s ease-in-out infinite alternate;
+    }
+    .bulb::before {
+      content: '';
+      position: absolute;
+      top: -5px;
+      left: 2.5px;
+      width: 6px;
+      height: 5px;
+      background: #3a2a20;
+      border-radius: 2px;
+    }
+    .bulb.gold {
+      background: radial-gradient(circle at 35% 35%, #fff9df, #f7d97e 48%, #d4a13d 100%);
+      box-shadow: 0 0 12px 3px rgba(247, 217, 126, 0.78), 0 0 24px 6px rgba(212, 161, 61, 0.35);
+    }
+    .bulb.warm {
+      background: radial-gradient(circle at 35% 35%, #ffffff, #ffe8b6 55%, #e6b85c 100%);
+      box-shadow: 0 0 12px 3px rgba(255, 232, 182, 0.8), 0 0 22px 5px rgba(255, 232, 182, 0.3);
+    }
+
+    @keyframes sway {
+      0% { transform: rotate(-5deg); }
+      100% { transform: rotate(5deg); }
+    }
+    @keyframes twinkle {
+      0% { opacity: 0.58; filter: brightness(0.88); }
+      50% { opacity: 1; filter: brightness(1.28); }
+      100% { opacity: 0.75; filter: brightness(1.02); }
+    }
+
+    /* 3D Perspective Stage & Clean Glassmorphism Card */
+    .stage {
+      perspective: 1200px;
+      z-index: 10;
+    }
+
+    .card-3d {
+      position: relative;
+      background: linear-gradient(145deg, rgba(44, 20, 16, 0.68) 0%, rgba(20, 9, 7, 0.82) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(247, 217, 126, 0.38);
+      box-shadow:
+        0 30px 70px rgba(0, 0, 0, 0.68),
+        0 0 42px rgba(212, 161, 61, 0.12),
+        inset 0 1px 0 rgba(255, 240, 200, 0.24);
+      transform-style: preserve-3d;
+      transition: transform 0.2s ease-out, box-shadow 0.3s ease;
+    }
+
+    .card-3d::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(252, 230, 157, 0.62), transparent 42%, rgba(212, 161, 61, 0.45) 76%, rgba(252, 230, 157, 0.55));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    .card-inner-depth {
+      transform: translateZ(24px);
+    }
+
+    /* Shimmering Gold 2027 Headline */
+    .year-2027 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      background: linear-gradient(110deg, #b88424 0%, #fce69d 28%, #ffffff 48%, #f0c45d 68%, #b88424 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 6px 18px rgba(212, 161, 61, 0.35));
+      animation: goldShimmer 4.5s linear infinite;
+    }
+
+    @keyframes goldShimmer {
+      0% { background-position: 0% center; }
+      100% { background-position: 220% center; }
+    }
+
+    .serif-heading {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* Smooth Language Fade */
+    .lang-fade {
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+    .lang-fade.switching {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    /* Language Switcher Pill */
+    .lang-btn {
+      transition: all 0.25s ease;
+    }
+    .lang-btn.active {
+      background: linear-gradient(135deg, #e5b74f 0%, #b88424 100%);
+      color: #1c0b08;
+      box-shadow: 0 4px 14px rgba(212, 161, 61, 0.42);
+    }
+
+    /* Luxurious Red-to-Gold Video Button */
+    .video-btn {
+      background: linear-gradient(135deg, #d41919 0%, #990000 50%, #c4902a 125%);
+      box-shadow: 0 10px 28px rgba(184, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+      border: 1px solid rgba(252, 230, 157, 0.58);
+      transition: transform 0.2s ease, box-shadow 0.25s ease, filter 0.2s ease;
+    }
+    .video-btn:hover {
+      transform: translateY(-2px) scale(1.025);
+      box-shadow: 0 14px 34px rgba(212, 25, 25, 0.52), 0 0 22px rgba(247, 217, 126, 0.38);
+      filter: brightness(1.08);
+    }
+    .video-btn:active {
+      transform: translateY(1px) scale(0.98);
+    }
+
+    /* Full-Screen Video Modal Overlay */
+    .video-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      background: rgba(10, 4, 3, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.32s ease;
+    }
+    .video-modal.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .video-modal-content {
+      position: relative;
+      width: 100%;
+      max-width: 900px;
+      border-radius: 1.25rem;
+      overflow: hidden;
+      border: 1px solid rgba(247, 217, 126, 0.45);
+      background: #0d0504;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.8), 0 0 36px rgba(212, 161, 61, 0.18);
+      transform: scale(0.94) translateY(12px);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .video-modal.open .video-modal-content {
+      transform: scale(1) translateY(0);
+    }
+
+    /* Mobile gentle idle float on card */
+    @media (hover: none) and (pointer: coarse) {
+      .card-3d {
+        animation: gentleCardFloat 7.5s ease-in-out infinite;
+      }
+    }
+    @keyframes gentleCardFloat {
+      0%, 100% { transform: rotateX(1.2deg) rotateY(-1.2deg) translateY(0); }
+      50% { transform: rotateX(-1.2deg) rotateY(1.2deg) translateY(-5px); }
+    }
+  </style>
+</head>
+<body class="relative min-h-screen flex flex-col justify-between">
+
+  <!-- Subtle Dark Vignette Overlay -->
+  <div class="vignette-overlay" aria-hidden="true"></div>
+
+  <!-- Ambient Background Glows -->
+  <div class="ambient-glow glow-gold" aria-hidden="true"></div>
+  <div class="ambient-glow glow-red" aria-hidden="true"></div>
+
+  <!-- Full-screen Canvas for Falling Snow & Golden Sparkles -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- Twinkling Top Golden/Warm Fairy Light Garland -->
+  <div class="garland-container" aria-hidden="true">
+    <div class="garland-wire" id="garland-wire"></div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="relative z-10 flex-1 flex flex-col items-center justify-center px-4 sm:px-6 pt-16 sm:pt-20 pb-8">
+
+    <!-- Multi-language Switcher (RU | TK | EN) -->
+    <div class="mb-6 sm:mb-8 inline-flex items-center gap-1 p-1.5 rounded-full bg-[#1a0b09]/80 border border-[#d4a13d]/40 backdrop-blur-md shadow-xl" role="group" aria-label="Language switcher">
+      <button type="button" data-lang="ru" class="lang-btn active px-4 sm:px-5 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold tracking-wider uppercase cursor-pointer">
+        RU
+      </button>
+      <button type="button" data-lang="tk" class="lang-btn px-4 sm:px-5 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold tracking-wider uppercase text-[#f7e8cc]/80 hover:text-white cursor-pointer">
+        TK
+      </button>
+      <button type="button" data-lang="en" class="lang-btn px-4 sm:px-5 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold tracking-wider uppercase text-[#f7e8cc]/80 hover:text-white cursor-pointer">
+        EN
+      </button>
+    </div>
+
+    <!-- Clean 3D Glassmorphism Greeting Card -->
+    <div class="stage w-full max-w-2xl">
+      <div id="greeting-card" class="card-3d rounded-3xl px-6 py-8 sm:px-12 sm:py-11 text-center">
+        <div class="card-inner-depth flex flex-col items-center">
+
+          <!-- Company Logo (new.png) with Warm Golden Drop Shadow & Fallback -->
+          <div class="w-full max-w-[230px] sm:max-w-[300px] mx-auto mb-3 select-none">
+            <img id="company-logo"
+                 src="new.png"
+                 alt="Doganlar Ýyldyzy"
+                 class="w-full h-auto object-contain mx-auto drop-shadow-[0_4px_18px_rgba(247,217,126,0.55)]" />
+            <div id="logo-fallback" class="hidden serif-heading text-2xl sm:text-3xl font-bold tracking-wider text-[#fce69d] drop-shadow-[0_2px_10px_rgba(212,161,61,0.5)]">
+              Doganlar Ýyldyzy
+            </div>
+          </div>
+
+          <!-- Fine Decorative Divider -->
+          <div class="flex items-center justify-center gap-3 w-48 mb-2 opacity-85">
+            <span class="h-[1px] flex-1 bg-gradient-to-r from-transparent to-[#d4a13d]"></span>
+            <span class="text-[#f7d97e] text-xs">✦</span>
+            <span class="h-[1px] flex-1 bg-gradient-to-l from-transparent to-[#d4a13d]"></span>
+          </div>
+
+          <!-- Shimmering Gold "2027" -->
+          <div class="year-2027 text-6xl sm:text-7xl md:text-8xl leading-none mb-4 select-none">
+            2027
+          </div>
+
+          <!-- Animated Greeting Content Block -->
+          <div id="greeting-content" class="lang-fade w-full max-w-xl mx-auto">
+            <h1 id="g-title" class="serif-heading text-2xl sm:text-3xl md:text-4xl font-bold text-[#fce69d] mb-4 tracking-wide drop-shadow-md">
+              Уважаемые клиенты и партнёры!
+            </h1>
+
+            <p id="g-body" class="text-sm sm:text-[15.5px] leading-relaxed text-[#f7ebda]/92 font-light mb-6">
+              От имени шоколадной фабрики «Doganlar Ýyldyzy» от всего сердца поздравляем вас с Новым годом! Пусть Новый год принесёт вам счастье, а каждый день будет таким же сладким и приятным, как шоколад! Желаем крепкого здоровья, счастливой жизни, успехов в делах и благополучия.
+            </p>
+
+            <p id="g-closing" class="serif-heading italic text-2xl sm:text-3xl font-semibold text-[#f7d97e] mb-8 drop-shadow">
+              С Новым годом!
+            </p>
+
+            <!-- Luxurious Video Greeting Button -->
+            <button id="open-video-btn" type="button" class="video-btn inline-flex items-center justify-center gap-3 px-7 py-3.5 rounded-full text-sm sm:text-base font-semibold text-white tracking-wide cursor-pointer">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-white/15 border border-[#fce69d]/50">
+                <svg class="w-3.5 h-3.5 text-[#fce69d] translate-x-[1px]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M8 5v14l11-7z"/>
+                </svg>
+              </span>
+              <span id="g-btn">Смотреть видеопоздравление</span>
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Subtle Footer -->
+  <footer class="relative z-10 text-center py-5 px-4 text-xs tracking-widest uppercase text-[#d4a13d]/75">
+    © 2027 Doganlar Ýyldyzy
+  </footer>
+
+  <!-- Full-Screen Video Modal Overlay -->
+  <div id="video-modal" class="video-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Video Greeting">
+    <div class="video-modal-content">
+      <!-- Close Button -->
+      <button id="close-video-btn" type="button" aria-label="Close video"
+              class="absolute top-3 right-3 z-20 w-10 h-10 rounded-full bg-black/60 hover:bg-[#b80000]/90 border border-[#f7d97e]/50 text-[#fce69d] flex items-center justify-center text-2xl leading-none transition-colors cursor-pointer">
+        &times;
+      </button>
+
+      <!-- Responsive HTML5 Video Player -->
+      <video id="greetingVideo" class="w-full max-h-[82vh] block bg-black" controls playsinline preload="metadata">
+        <source src="video.mp4" type="video/mp4" />
+        Ваш браузер не поддерживает воспроизведение видео.
+      </video>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      /* -----------------------------------------
+         1. Logo Fallback Handler
+         ----------------------------------------- */
+      const logoImg = document.getElementById('company-logo');
+      const logoFallback = document.getElementById('logo-fallback');
+      if (logoImg && logoFallback) {
+        logoImg.addEventListener('error', () => {
+          logoImg.classList.add('hidden');
+          logoFallback.classList.remove('hidden');
+        });
+      }
+
+      /* -----------------------------------------
+         2. Multi-language Content (RU | TK | EN)
+         ----------------------------------------- */
+      const translations = {
+        ru: {
+          pageTitle: "С Новым 2027 годом! — Doganlar Ýyldyzy",
+          title: "Уважаемые клиенты и партнёры!",
+          body: "От имени шоколадной фабрики «Doganlar Ýyldyzy» от всего сердца поздравляем вас с Новым годом! Пусть Новый год принесёт вам счастье, а каждый день будет таким же сладким и приятным, как шоколад! Желаем крепкого здоровья, счастливой жизни, успехов в делах и благополучия.",
+          closing: "С Новым годом!",
+          btn: "Смотреть видеопоздравление"
+        },
+        tk: {
+          pageTitle: "Täze 2027-nji ýylyňyz gutly bolsun! — Doganlar Ýyldyzy",
+          title: "Hormatly müşderilerimiz we hyzmatdaşlarymyz!",
+          body: "«Doganlar Ýyldyzy» şokolad fabrikasynyň adyndan Sizi Täze ýyl bilen tüýs ýürekden gutlaýarys! Täze ýylyňyz gutly bolsun, her günüňiz şokolad ýaly süýji we ýakymly bolsun! Size berk saglyk, bagtly durmuş, işleriňizde üstünlikler we rowaçlyk arzuw edýäris.",
+          closing: "Täze ýyl bilen!",
+          btn: "Wideo gutlagyny görmek"
+        },
+        en: {
+          pageTitle: "Happy New Year 2027! — Doganlar Ýyldyzy",
+          title: "Dear clients and partners!",
+          body: "On behalf of the Doganlar Ýyldyzy chocolate factory, we sincerely congratulate you on the New Year! May the New Year bring you happiness, and may every day be as sweet and pleasant as chocolate! We wish you good health, a happy life, success in all your endeavors, and prosperity.",
+          closing: "Happy New Year!",
+          btn: "Watch Video Greeting"
+        }
+      };
+
+      const langButtons = document.querySelectorAll('.lang-btn');
+      const contentBox = document.getElementById('greeting-content');
+      const elTitle = document.getElementById('g-title');
+      const elBody = document.getElementById('g-body');
+      const elClosing = document.getElementById('g-closing');
+      const elBtn = document.getElementById('g-btn');
+
+      langButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const lang = btn.dataset.lang;
+          if (!translations[lang] || btn.classList.contains('active')) return;
+
+          langButtons.forEach((b) => {
+            b.classList.remove('active');
+            b.classList.add('text-[#f7e8cc]/80');
+          });
+          btn.classList.add('active');
+          btn.classList.remove('text-[#f7e8cc]/80');
+
+          contentBox.classList.add('switching');
+          setTimeout(() => {
+            const t = translations[lang];
+            document.documentElement.lang = lang;
+            document.title = t.pageTitle;
+            elTitle.textContent = t.title;
+            elBody.textContent = t.body;
+            elClosing.textContent = t.closing;
+            elBtn.textContent = t.btn;
+            contentBox.classList.remove('switching');
+          }, 220);
+        });
+      });
+
+      /* -----------------------------------------
+         3. Video Greeting Modal Logic
+         ----------------------------------------- */
+      const openVideoBtn = document.getElementById('open-video-btn');
+      const closeVideoBtn = document.getElementById('close-video-btn');
+      const videoModal = document.getElementById('video-modal');
+      const greetingVideo = document.getElementById('greetingVideo');
+
+      function openVideoModal() {
+        videoModal.classList.add('open');
+        videoModal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+
+        if (greetingVideo) {
+          const playPromise = greetingVideo.play();
+          if (playPromise !== undefined) {
+            playPromise.catch(() => {
+              // Autoplay prevented by browser policy; user can press play manually.
+            });
+          }
+        }
+      }
+
+      function closeVideoModal() {
+        videoModal.classList.remove('open');
+        videoModal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+
+        if (greetingVideo) {
+          greetingVideo.pause();
+          greetingVideo.currentTime = 0;
+        }
+      }
+
+      openVideoBtn.addEventListener('click', openVideoModal);
+      closeVideoBtn.addEventListener('click', closeVideoModal);
+
+      // Close when clicking outside the video container
+      videoModal.addEventListener('click', (e) => {
+        if (e.target === videoModal) {
+          closeVideoModal();
+        }
+      });
+
+      // Close on Escape key
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && videoModal.classList.contains('open')) {
+          closeVideoModal();
+        }
+      });
+
+      /* -----------------------------------------
+         4. Twinkling Top Golden/Warm Fairy Lights
+         ----------------------------------------- */
+      const garlandWire = document.getElementById('garland-wire');
+      const bulbColors = ['gold', 'warm'];
+      function buildGarland() {
+        garlandWire.innerHTML = '';
+        const count = Math.max(10, Math.floor(window.innerWidth / 74));
+        for (let i = 0; i < count; i++) {
+          const bulb = document.createElement('div');
+          bulb.className = `bulb ${bulbColors[i % bulbColors.length]}`;
+          bulb.style.animationDelay = `${(Math.random() * 2).toFixed(2)}s, ${(Math.random() * 1.8).toFixed(2)}s`;
+          bulb.style.animationDuration = `${(2.8 + Math.random() * 1.5).toFixed(2)}s, ${(1.7 + Math.random() * 1.4).toFixed(2)}s`;
+          garlandWire.appendChild(bulb);
+        }
+      }
+      buildGarland();
+
+      /* -----------------------------------------
+         5. Smooth 3D Card Tilt (Mouse & Subtle Touch)
+         ----------------------------------------- */
+      const card = document.getElementById('greeting-card');
+      const isTouch = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+
+      if (!isTouch && card) {
+        document.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const cx = rect.left + rect.width / 2;
+          const cy = rect.top + rect.height / 2;
+          const dx = (e.clientX - cx) / (window.innerWidth / 2);
+          const dy = (e.clientY - cy) / (window.innerHeight / 2);
+          const maxTilt = 7;
+          const rotateY = dx * maxTilt;
+          const rotateX = -dy * maxTilt;
+          card.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
+        });
+
+        document.addEventListener('mouseleave', () => {
+          card.style.transform = 'rotateX(0deg) rotateY(0deg)';
+        });
+      }
+
+      /* -----------------------------------------
+         6. Canvas: Subtle & Smooth Falling Snowflakes
+         ----------------------------------------- */
+      const canvas = document.getElementById('snow-canvas');
+      const ctx = canvas.getContext('2d');
+      let W = 0;
+      let H = 0;
+
+      function resizeCanvas() {
+        W = canvas.width = window.innerWidth;
+        H = canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', () => {
+        resizeCanvas();
+        buildGarland();
+      });
+      resizeCanvas();
+
+      const SNOW_COUNT = Math.min(110, Math.floor((W * H) / 12000) + 40);
+      const snowflakes = [];
+      for (let i = 0; i < SNOW_COUNT; i++) {
+        const depth = Math.random();
+        snowflakes.push({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          r: 0.9 + depth * 2.6,
+          vy: 0.38 + depth * 1.25,
+          vx: (Math.random() - 0.5) * 0.35,
+          swayPhase: Math.random() * Math.PI * 2,
+          swaySpeed: 0.008 + Math.random() * 0.014,
+          opacity: 0.22 + depth * 0.55,
+          isGold: Math.random() < 0.22
+        });
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, W, H);
+
+        for (let i = 0; i < snowflakes.length; i++) {
+          const s = snowflakes[i];
+          s.swayPhase += s.swaySpeed;
+          s.x += s.vx + Math.sin(s.swayPhase) * 0.4;
+          s.y += s.vy;
+
+          if (s.y > H + 10) {
+            s.y = -10;
+            s.x = Math.random() * W;
+          }
+          if (s.x > W + 10) s.x = -10;
+          if (s.x < -10) s.x = W + 10;
+
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          if (s.isGold) {
+            const pulse = 0.6 + 0.4 * Math.sin(s.swayPhase * 3);
+            ctx.fillStyle = `rgba(247, 217, 126, ${(s.opacity * pulse).toFixed(3)})`;
+            ctx.shadowColor = '#d4a13d';
+            ctx.shadowBlur = 8;
+          } else {
+            ctx.fillStyle = `rgba(255, 250, 245, ${s.opacity.toFixed(3)})`;
+          }
+          ctx.fill();
+          ctx.restore();
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      window.onload = function () {
+        animate();
+      };
+    })();
+  </script>
+</body>
+</html>
