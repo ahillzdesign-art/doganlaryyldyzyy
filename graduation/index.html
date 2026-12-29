@@ -68,23 +68,74 @@
       }
     }
 
-    /* Subtle dark vignette overlay so the glass card stands out crisply */
+    /* Dark vignette overlay removed so the festive background stays bright and crisp */
     .vignette-overlay {
-      position: fixed;
-      inset: 0;
-      background: radial-gradient(circle at 50% 48%, rgba(20, 8, 6, 0.22) 0%, rgba(14, 5, 4, 0.56) 58%, rgba(8, 3, 2, 0.78) 100%);
-      pointer-events: none;
-      z-index: 1;
+      display: none;
     }
 
-    /* Ambient warm background glows */
+    /* Ambient glows softened to keep the background clear */
     .ambient-glow {
       position: fixed;
       border-radius: 50%;
       filter: blur(110px);
       pointer-events: none;
       z-index: 0;
-      opacity: 0.38;
+      opacity: 0.14;
+    }
+    /* 3D Perspective Stage & Crisp Translucent Greeting Card */
+    .stage {
+      perspective: 1200px;
+      z-index: 20;
+      width: 100%;
+      max-width: 520px;
+      margin: auto;
+      display: flex;
+      justify-content: center;
+    }
+
+    .card-3d {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      margin: auto;
+      padding: 16px 16px;
+      box-sizing: border-box;
+      background: rgba(20, 10, 5, 0.25);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+      border: 1px solid rgba(247, 217, 126, 0.32);
+      box-shadow:
+        0 18px 45px rgba(0, 0, 0, 0.42),
+        inset 0 1px 0 rgba(255, 240, 200, 0.2);
+      transform-style: preserve-3d;
+      transition: transform 0.2s ease-out, box-shadow 0.3s ease;
+    }
+
+    @media (min-width: 640px) {
+      .card-3d {
+        padding: 24px 24px;
+      }
+    }
+
+    .card-3d::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(252, 230, 157, 0.55), transparent 42%, rgba(212, 161, 61, 0.38) 76%, rgba(252, 230, 157, 0.48));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    .card-inner-depth {
+      transform: translateZ(24px);
+    }
+
+    .card-text-shadow {
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85), 0 1px 3px rgba(0, 0, 0, 0.95);
     }
     .glow-gold {
       width: 45vw;
@@ -424,15 +475,15 @@
 
           <!-- Animated Greeting Content Block -->
           <div id="greeting-content" class="lang-fade w-full max-w-xl mx-auto">
-            <h1 id="g-title" class="serif-heading text-xl sm:text-3xl md:text-4xl font-bold text-[#fce69d] mb-2 tracking-wide leading-tight drop-shadow-md">
+            <h1 id="g-title" class="serif-heading card-text-shadow text-2xl sm:text-3xl md:text-4xl font-bold text-[#fce69d] mb-2.5 tracking-wide leading-tight">
               Hormatly müşderilerimiz we hyzmatdaşlarymyz!
             </h1>
 
-            <p id="g-body" class="text-[13px] sm:text-[15.5px] leading-[1.4] sm:leading-relaxed text-[#f7ebda]/92 font-light mb-3 sm:mb-5">
+            <p id="g-body" class="card-text-shadow text-[16px] sm:text-[18px] md:text-[19px] leading-[1.45] sm:leading-relaxed text-[#fff8ee] font-medium mb-3.5 sm:mb-5">
               «Doganlar Ýyldyzy» şokolad fabrikasynyň adyndan Sizi Täze ýyl bilen tüýs ýürekden gutlaýarys! Täze ýylyňyz gutly bolsun, her günüňiz şokolad ýaly süýji we ýakymly bolsun! Size berk saglyk, bagtly durmuş, işleriňizde üstünlikler we rowaçlyk arzuw edýäris.
             </p>
 
-            <p id="g-closing" class="serif-heading italic text-xl sm:text-3xl font-semibold text-[#f7d97e] mb-3 sm:mb-6 drop-shadow">
+            <p id="g-closing" class="serif-heading card-text-shadow italic text-2xl sm:text-3xl md:text-4xl font-bold text-[#f7d97e] mb-4 sm:mb-6">
               Täze ýyl bilen!
             </p>
 
